@@ -12,13 +12,14 @@ export function MangaPanelsGrid() {
     <section
       id="laminas"
       aria-label="Detalles visuales del mantenimiento"
-      className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+      className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12"
     >
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:items-stretch">
-        {/* Left Panel: LÁMINA 01 · INTERVENCIÓN TÉCNICA */}
-        <figure className="flex flex-col overflow-hidden border-2 border-[#F4EFE4] bg-[#131620] manga-shadow-crimson">
-          <div className="flex items-center justify-between gap-4 border-b-2 border-[#F4EFE4] bg-[#090A0F] px-4 py-2.5 text-xs font-mono">
-            <span className="font-bold text-[#FCEE0A]">
+      {/* Unified Horizontal Double-Panel Container */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 overflow-hidden border-2 border-[#F4EFE4] bg-[#090A0F] manga-shadow-crimson">
+        {/* Left Half: LÁMINA 01 · INTERVENCIÓN TÉCNICA */}
+        <figure className="flex flex-col border-b-2 sm:border-b-0 sm:border-r-2 border-[#F4EFE4] bg-[#131620]">
+          <div className="flex items-center justify-between gap-3 border-b-2 border-[#F4EFE4] bg-[#090A0F] px-4 py-2.5 text-xs font-mono">
+            <span className="font-bold text-[#FCEE0A] truncate">
               {LEFT_MANGA_PANEL.headerLeft}
             </span>
             <span className="text-zinc-400 shrink-0">
@@ -26,7 +27,7 @@ export function MangaPanelsGrid() {
             </span>
           </div>
 
-          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#090A0F]">
+          <div className="relative h-56 sm:h-64 lg:h-72 w-full overflow-hidden bg-[#090A0F]">
             {!leftFailed ? (
               <img
                 src={heroIllustration}
@@ -36,12 +37,12 @@ export function MangaPanelsGrid() {
                 className="h-full w-full object-cover object-center"
               />
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center bg-[#131620] manga-speedlines p-8 text-center">
+              <div className="flex h-full w-full flex-col items-center justify-center bg-[#131620] manga-speedlines p-6 text-center">
                 <Wrench
-                  className="h-12 w-12 text-[#FCEE0A]"
+                  className="h-10 w-10 text-[#FCEE0A]"
                   aria-hidden="true"
                 />
-                <p className="mt-4 font-display text-2xl font-bold text-[#F4EFE4]">
+                <p className="mt-3 font-display text-xl font-bold text-[#F4EFE4] text-center">
                   Actualización de infraestructura
                 </p>
               </div>
@@ -49,23 +50,23 @@ export function MangaPanelsGrid() {
           </div>
 
           <figcaption className="flex flex-1 flex-col justify-center border-t-2 border-[#F4EFE4] bg-[#090A0F] p-5">
-            <p className="font-mono text-xs font-bold text-[#FF2A5F]">
+            <p className="font-mono text-xs font-bold text-[#FF2A5F] text-center">
               {LEFT_MANGA_PANEL.captionTitle}
             </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#F4EFE4]">
+            <p className="mt-2 text-justify text-sm leading-relaxed text-[#F4EFE4]">
               {LEFT_MANGA_PANEL.captionBody}
             </p>
           </figcaption>
         </figure>
 
-        {/* Right Panel: PROTOCOLO HTTP 302 */}
-        <figure className="flex flex-col overflow-hidden border-2 border-[#090A0F] bg-[#F4EFE4] text-[#090A0F] manga-shadow-yellow">
-          <div className="flex items-center justify-between gap-4 border-b-2 border-[#090A0F] bg-[#FCEE0A] px-4 py-2.5 text-xs font-mono font-bold">
-            <span>{RIGHT_MANGA_PANEL.headerLeft}</span>
+        {/* Right Half: PROTOCOLO HTTP 302 */}
+        <figure className="flex flex-col bg-[#F4EFE4] text-[#090A0F]">
+          <div className="flex items-center justify-between gap-3 border-b-2 border-[#090A0F] bg-[#FCEE0A] px-4 py-2.5 text-xs font-mono font-bold">
+            <span className="truncate">{RIGHT_MANGA_PANEL.headerLeft}</span>
             <span className="shrink-0">{RIGHT_MANGA_PANEL.headerRight}</span>
           </div>
 
-          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#131620]">
+          <div className="relative h-56 sm:h-64 lg:h-72 w-full overflow-hidden bg-[#131620]">
             {!rightFailed ? (
               <img
                 src={spotIllustration}
@@ -77,10 +78,10 @@ export function MangaPanelsGrid() {
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-[#F4EFE4]">
                 <ShieldCheck
-                  className="h-12 w-12 text-[#FCEE0A]"
+                  className="h-10 w-10 text-[#FCEE0A]"
                   aria-hidden="true"
                 />
-                <p className="mt-3 font-display text-xl font-bold">
+                <p className="mt-3 font-display text-xl font-bold text-center">
                   Enlace original protegido
                 </p>
               </div>
@@ -88,10 +89,10 @@ export function MangaPanelsGrid() {
           </div>
 
           <figcaption className="flex flex-1 flex-col justify-center border-t-2 border-[#090A0F] p-5 text-sm leading-relaxed text-zinc-800 manga-halftone-dark">
-            <p className="font-mono text-xs font-bold text-[#090A0F]">
+            <p className="font-mono text-xs font-bold text-[#090A0F] text-center">
               {RIGHT_MANGA_PANEL.captionTitle}
             </p>
-            <p className="mt-1.5 font-medium text-[#090A0F]">
+            <p className="mt-2 text-justify font-medium text-[#090A0F]">
               {RIGHT_MANGA_PANEL.captionBody}
             </p>
           </figcaption>

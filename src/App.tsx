@@ -23,7 +23,7 @@ export default function App() {
       <TopBar onRetry={handleRetry} />
 
       <main className="flex-1">
-        <MangaHeroPanel onRetry={handleRetry} />
+        <MangaHeroPanel />
         <MangaPanelsGrid />
       </main>
 
