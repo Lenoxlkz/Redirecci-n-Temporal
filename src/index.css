@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Impact", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #090a0f;
+    color: #f4efe4;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Manga halftone screentone texture */
+.manga-halftone {
+  background-image: radial-gradient(rgba(244, 239, 228, 0.08) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.manga-halftone-dark {
+  background-image: radial-gradient(rgba(9, 10, 15, 0.12) 1.25px, transparent 1.25px);
+  background-size: 10px 10px;
+}
+
+/* Subtle diagonal manga speedline pattern */
+.manga-speedlines {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(252, 238, 10, 0.06) 0px,
+    rgba(252, 238, 10, 0.06) 2px,
+    transparent 2px,
+    transparent 16px
+  );
+}
+
+/* Hard comic-ink drop shadows */
+.manga-shadow-ink {
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.manga-shadow-yellow {
+  box-shadow: 5px 5px 0px #fcee0a;
+}
+
+.manga-shadow-crimson {
+  box-shadow: 5px 5px 0px #ff2a5f;
+}
+
+/* Chamfered cyberpunk manga corner cut */
+.cyber-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% 100%,
+    16px 100%,
+    0 calc(100% - 16px)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
