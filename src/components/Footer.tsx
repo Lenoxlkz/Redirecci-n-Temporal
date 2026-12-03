@@ -19,16 +19,10 @@ export function Footer() {
             Estado
           </a>
           <a
-            href="#fases"
+            href="#laminas"
             className="hover:text-[#FCEE0A] transition-colors whitespace-nowrap"
           >
-            Fases
-          </a>
-          <a
-            href="#aviso-302"
-            className="hover:text-[#FCEE0A] transition-colors whitespace-nowrap"
-          >
-            Aviso 302
+            Detalles
           </a>
         </div>
       </div>

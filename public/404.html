@@ -43,7 +43,7 @@
         color: #d4d4d8;
         line-height: 1.6;
       }
-      a, button {
+      button {
         display: inline-block;
         background: #fcee0a;
         color: #090a0f;
@@ -51,7 +51,6 @@
         padding: 12px 20px;
         font-weight: 700;
         font-size: 14px;
-        text-decoration: none;
         cursor: pointer;
       }
     </style>
@@ -59,21 +58,11 @@
   <body>
     <main>
       <span class="stamp">HTTP 302 · REDIRECCIÓN TEMPORAL</span>
-      <h1 id="title">Sitio en mantenimiento hasta completar actualizaciones</h1>
-      <p id="reason">
-        Este servicio se encuentra temporalmente en mantenimiento. Tu enlace original no ha cambiado y volverá a estar disponible en cuanto terminen las actualizaciones.
+      <h1>Este sitio está en mantenimiento temporal</h1>
+      <p>
+        Estamos aplicando actualizaciones técnicas y ajustes de rendimiento. El servicio volverá a estar disponible en cuanto finalice la intervención.
       </p>
       <button type="button" onclick="window.location.reload()">Reintentar acceso</button>
     </main>
-    <script>
-      (function () {
-        var params = new URLSearchParams(window.location.search);
-        var site = params.get('site') || params.get('from');
-        if (site) {
-          document.getElementById('title').textContent =
-            site + ' está en mantenimiento temporal';
-        }
-      })();
-    </script>
   </body>
 </html>

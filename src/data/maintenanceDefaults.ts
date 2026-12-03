@@ -1,57 +1,45 @@
-import { MaintenanceStage } from '../types/maintenance';
+import { MangaPanelMeta, MaintenanceNoticeItem } from '../types/maintenance';
 
-export const MAINTENANCE_STAGES: readonly MaintenanceStage[] = [
+export const HERO_COPY = {
+  stampCode: 'HTTP 302 · REDIRECCIÓN TEMPORAL',
+  stampJapanese: 'メンテナンス中 · En mantenimiento',
+  title: 'Este sitio está en mantenimiento temporal',
+  subtitle:
+    'Estamos aplicando actualizaciones técnicas y ajustes de rendimiento. El servicio volverá a estar disponible en cuanto finalice la intervención.',
+  retryLabel: 'Reintentar acceso',
+} as const;
+
+export const ESSENTIAL_ITEMS: readonly MaintenanceNoticeItem[] = [
   {
-    id: 'prepare',
-    stepNumber: '01',
-    japaneseTag: '準備 · RESPALDO',
-    title: 'Respaldo y pausa controlada',
-    description:
-      'Se detienen nuevas escrituras y se asegura una copia íntegra de la configuración y los datos antes de intervenir.',
-  },
-  {
-    id: 'deploy',
-    stepNumber: '02',
-    japaneseTag: '更新 · DESPLIEGUE',
+    number: '01',
     title: 'Aplicación de actualizaciones',
     description:
       'Se instalan los nuevos módulos, correcciones de código y ajustes de infraestructura en el entorno principal.',
   },
   {
-    id: 'verify',
-    stepNumber: '03',
-    japaneseTag: '検証 · PRUEBAS',
-    title: 'Pruebas de integridad',
-    description:
-      'Validamos rutas, tiempos de respuesta y estabilidad general para confirmar que todo opere sin errores.',
-  },
-  {
-    id: 'restore',
-    stepNumber: '04',
-    japaneseTag: '復旧 · RETORNO',
-    title: 'Restablecimiento del acceso',
-    description:
-      'Se retira la redirección temporal 302 y el sitio vuelve a atender tráfico normal en su dirección habitual.',
-  },
-];
-
-export const REASSURANCE_FACTS: readonly {
-  title: string;
-  summary: string;
-}[] = [
-  {
-    title: 'Redirección estrictamente temporal (HTTP 302)',
-    summary:
-      'Tu navegador ni los buscadores reemplazan la dirección original. En cuanto terminemos, la URL de siempre volverá a cargar con normalidad.',
-  },
-  {
-    title: 'Tus datos y cuenta permanecen intactos',
-    summary:
-      'Esta página funciona únicamente como punto de espera mientras se completan las actualizaciones técnicas; no almacena sesiones ni formularios.',
-  },
-  {
+    number: '02',
     title: 'Vuelve a intentar en unos minutos',
-    summary:
+    description:
       'Puedes usar el botón de reintento o volver a tu marcador original una vez concluida la ventana de mantenimiento.',
   },
 ];
+
+export const LEFT_MANGA_PANEL: MangaPanelMeta = {
+  headerLeft: 'LÁMINA 01 · INTERVENCIÓN TÉCNICA',
+  headerRight: '第302話',
+  captionTitle: '更新 · DESPLIEGUE',
+  captionBody:
+    'Se instalan los nuevos módulos, correcciones de código y ajustes de infraestructura en el entorno principal.',
+  imageAlt:
+    'Ilustración estilo manga cyberpunk de ingenieros actualizando un servidor bajo la lluvia',
+};
+
+export const RIGHT_MANGA_PANEL: MangaPanelMeta = {
+  headerLeft: 'PROTOCOLO HTTP 302',
+  headerRight: 'FOUND · TEMPORAL',
+  captionTitle: 'SIN CACHÉ PERMANENTE · RUTA PRESERVADA',
+  captionBody:
+    'La respuesta 302 indica al navegador que el destino habitual volverá a estar activo en cuanto concluyan las pruebas.',
+  imageAlt:
+    'Ilustración manga de mano cibernética conectando un cable amarillo de alta tensión a un terminal de servidor',
+};

@@ -1,23 +1,14 @@
 # Redirección 302 · Mantenimiento
 
-Página estática directa para usar como destino de **redirección temporal HTTP 302** en múltiples dominios mientras realizas pruebas o actualizaciones.
+Página central única de **redirección temporal HTTP 302** para apuntar cualquiera de tus sitios durante tareas de mantenimiento sin exponer nombres de dominio específicos.
 
-## Uso con múltiples dominios (parámetros opcionales)
+## Cómo usarla en tus servidores
 
-Apunta tu regla `302` hacia la URL publicada en GitHub Pages. Sin parámetros muestra un aviso unificado general; si agregas parámetros por dominio, personaliza automáticamente el sitio, retorno y ventana estimada:
-
-- `?site=mi-tienda.com` — Nombre o dominio del sitio en mantenimiento.
-- `?return=https://mi-tienda.com` — URL segura (`http://` o `https://`) para el botón de reintento.
-- `?phase=deploy` — Etapa activa (`prepare`, `deploy`, `verify`, `restore`).
-- `?eta=30m` — Tiempo estimado (`25m`, `1h30m` o fecha ISO).
-- `?reason=...` — Mensaje personalizado para el visitante.
-- `?contact=soporte@mi-tienda.com` — Correo o enlace de contacto opcional.
-
-Ejemplo en Nginx:
+Apunta la regla `302` de cualquier dominio directamente a la URL pública de este repositorio en GitHub Pages:
 
 ```nginx
 location / {
-    return 302 https://tu-usuario.github.io/Redirecci-n-Temporal/?site=mi-tienda.com&return=https://mi-tienda.com&eta=30m;
+    return 302 https://tu-usuario.github.io/Redirecci-n-Temporal/;
 }
 ```
 
@@ -25,4 +16,4 @@ location / {
 
 1. Sube el proyecto a la rama `main`.
 2. En **Settings → Pages**, selecciona **Source: GitHub Actions**.
-3. El flujo `.github/workflows/deploy.yml` instala dependencias (con o sin `package-lock.json`), compila `dist/` con `npm run build` y publica automáticamente.
+3. El flujo `.github/workflows/deploy.yml` instala dependencias automáticamente (con o sin `package-lock.json`), compila `dist/` y publica la página.
