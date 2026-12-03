@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  buildRedirectDestinationUrl,
   extractHostname,
   formatCountdown,
   parseEtaInput,
@@ -81,21 +80,5 @@ test('formatCountdown pads tabular digits and detects expiration', () => {
     seconds: '00',
     expired: true,
   });
-});
-
-test('buildRedirectDestinationUrl creates clean multi-site query links', () => {
-  const built = buildRedirectDestinationUrl('https://user.github.io/302/', {
-    site: 'app.demo.dev',
-    returnUrl: 'https://app.demo.dev',
-    phase: 'verify',
-    eta: '20m',
-    reason: 'Actualizando API',
-  });
-  const parsed = new URL(built);
-  assert.equal(parsed.searchParams.get('site'), 'app.demo.dev');
-  assert.equal(parsed.searchParams.get('return'), 'https://app.demo.dev/');
-  assert.equal(parsed.searchParams.get('phase'), 'verify');
-  assert.equal(parsed.searchParams.get('eta'), '20m');
-  assert.equal(parsed.searchParams.get('reason'), 'Actualizando API');
   assert.equal(extractHostname('https://sub.demo.dev:8443/home'), 'sub.demo.dev:8443');
 });

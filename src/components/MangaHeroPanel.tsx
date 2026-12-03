@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Mail, RotateCw, SlidersHorizontal, Wrench } from 'lucide-react';
+import { ArrowUpRight, Mail, RotateCw, Wrench } from 'lucide-react';
 import heroIllustration from '../assets/images/manga_cyber_maintenance_hero_1796255705730.jpg';
 import { MAINTENANCE_STAGES } from '../data/maintenanceDefaults';
 import { MaintenanceContext } from '../types/maintenance';
@@ -8,14 +8,9 @@ import { formatCountdown } from '../utils/redirectContext';
 interface MangaHeroPanelProps {
   context: MaintenanceContext;
   onRetry: () => void;
-  onOpenConfig: () => void;
 }
 
-export function MangaHeroPanel({
-  context,
-  onRetry,
-  onOpenConfig,
-}: MangaHeroPanelProps) {
+export function MangaHeroPanel({ context, onRetry }: MangaHeroPanelProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
 
@@ -46,7 +41,6 @@ export function MangaHeroPanel({
           {/* Left Manga Narrative & Direct Notice Column */}
           <div className="flex flex-col justify-between gap-7 lg:col-span-7">
             <div className="space-y-5">
-              {/* Unboxed Editorial Stamp Row */}
               <div className="flex flex-col items-start gap-2 text-xs font-mono sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                 <span className="inline-block bg-[#FCEE0A] px-2.5 py-1 font-bold text-[#090A0F] border border-[#090A0F]">
                   HTTP 302 · REDIRECCIÓN TEMPORAL
@@ -132,7 +126,7 @@ export function MangaHeroPanel({
               </div>
             </div>
 
-            {/* Action Row */}
+            {/* Primary Action Row */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
               {context.returnUrl ? (
                 <a
@@ -153,15 +147,6 @@ export function MangaHeroPanel({
                   <span>Comprobar disponibilidad</span>
                 </button>
               )}
-
-              <button
-                type="button"
-                onClick={onOpenConfig}
-                className="inline-flex items-center gap-2 bg-[#131620] px-5 py-3.5 text-sm font-semibold text-[#F4EFE4] border-2 border-zinc-700 hover:border-[#FF2A5F] hover:text-[#FCEE0A] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCEE0A]"
-              >
-                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-                <span>Configurar en mis sitios</span>
-              </button>
 
               {context.contactHref && context.contactValue && (
                 <a

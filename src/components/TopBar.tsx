@@ -3,10 +3,9 @@ import { RotateCw } from 'lucide-react';
 interface TopBarProps {
   returnUrl: string | null;
   onRetry: () => void;
-  onOpenConfig: () => void;
 }
 
-export function TopBar({ returnUrl, onRetry, onOpenConfig }: TopBarProps) {
+export function TopBar({ returnUrl, onRetry }: TopBarProps) {
   return (
     <header className="sticky top-0 z-30 border-b-2 border-zinc-800 bg-[#090A0F]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
@@ -39,13 +38,6 @@ export function TopBar({ returnUrl, onRetry, onOpenConfig }: TopBarProps) {
           >
             Aviso 302
           </a>
-          <button
-            type="button"
-            onClick={onOpenConfig}
-            className="hover:text-[#FCEE0A] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FCEE0A]"
-          >
-            Integrar
-          </button>
         </nav>
 
         <div className="flex items-center shrink-0">

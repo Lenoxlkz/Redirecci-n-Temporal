@@ -1,8 +1,4 @@
-interface FooterProps {
-  onOpenConfig: () => void;
-}
-
-export function Footer({ onOpenConfig }: FooterProps) {
+export function Footer() {
   return (
     <footer className="border-t-2 border-zinc-800 bg-[#07080C]">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
@@ -11,7 +7,7 @@ export function Footer({ onOpenConfig }: FooterProps) {
             Mantenimiento 302
           </p>
           <p className="mt-0.5 text-xs text-zinc-400">
-            Punto unificado de redirección temporal HTTP 302 · Despliegue estático compatible con GitHub Pages
+            Aviso temporal de redirección HTTP 302 · El acceso habitual se restablecerá al concluir las actualizaciones
           </p>
         </div>
 
@@ -34,13 +30,6 @@ export function Footer({ onOpenConfig }: FooterProps) {
           >
             Aviso 302
           </a>
-          <button
-            type="button"
-            onClick={onOpenConfig}
-            className="text-[#FCEE0A] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
-          >
-            Configurar redirección 302
-          </button>
         </div>
       </div>
     </footer>

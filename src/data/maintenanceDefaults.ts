@@ -1,4 +1,4 @@
-import { MaintenanceStage, ServerFormat, SitePreset } from '../types/maintenance';
+import { MaintenanceStage } from '../types/maintenance';
 
 export const MAINTENANCE_STAGES: readonly MaintenanceStage[] = [
   {
@@ -53,47 +53,5 @@ export const REASSURANCE_FACTS: readonly {
     title: 'Vuelve a intentar en unos minutos',
     summary:
       'Puedes usar el botón de reintento o volver a tu marcador original una vez concluida la ventana de mantenimiento.',
-  },
-];
-
-export const SERVER_FORMAT_OPTIONS: readonly {
-  id: ServerFormat;
-  label: string;
-}[] = [
-  { id: 'nginx', label: 'Nginx' },
-  { id: 'cloudflare', label: 'Cloudflare' },
-  { id: 'apache', label: 'Apache' },
-  { id: 'vercel', label: 'Vercel' },
-  { id: 'netlify', label: 'Netlify' },
-  { id: 'html', label: 'HTML' },
-];
-
-export const SAMPLE_SITE_PRESETS: readonly SitePreset[] = [
-  {
-    label: 'Tienda Neo-Akira',
-    site: 'tienda-akira.com',
-    returnUrl: 'https://tienda-akira.com',
-    phase: 'deploy',
-    eta: '25m',
-    reason:
-      'Estamos actualizando el catálogo y el procesador de pagos. Volvemos en unos minutos sin afectar tus pedidos.',
-  },
-  {
-    label: 'Portal Clientes',
-    site: 'portal.kurostudio.dev',
-    returnUrl: 'https://portal.kurostudio.dev',
-    phase: 'verify',
-    eta: '15m',
-    reason:
-      'Ejecutando pruebas finales tras la migración de base de datos y certificados de seguridad.',
-  },
-  {
-    label: 'App en Pruebas',
-    site: 'beta.nexus-lab.io',
-    returnUrl: 'https://beta.nexus-lab.io',
-    phase: 'prepare',
-    eta: '1h',
-    reason:
-      'Realizando pruebas controladas de una nueva versión. El acceso regresará automáticamente al concluir.',
   },
 ];

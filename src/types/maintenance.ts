@@ -1,13 +1,5 @@
 export type MaintenancePhaseId = 'prepare' | 'deploy' | 'verify' | 'restore';
 
-export type ServerFormat =
-  | 'nginx'
-  | 'cloudflare'
-  | 'apache'
-  | 'vercel'
-  | 'netlify'
-  | 'html';
-
 export interface MaintenanceContext {
   siteName: string;
   hasExplicitSite: boolean;
@@ -28,29 +20,4 @@ export interface MaintenanceStage {
   japaneseTag: string;
   title: string;
   description: string;
-}
-
-export interface RedirectUrlOptions {
-  site?: string;
-  returnUrl?: string;
-  phase?: MaintenancePhaseId;
-  eta?: string;
-  reason?: string;
-  contact?: string;
-}
-
-export interface ServerSnippetResult {
-  title: string;
-  filename: string;
-  note: string;
-  code: string;
-}
-
-export interface SitePreset {
-  label: string;
-  site: string;
-  returnUrl: string;
-  phase: MaintenancePhaseId;
-  eta: string;
-  reason: string;
 }

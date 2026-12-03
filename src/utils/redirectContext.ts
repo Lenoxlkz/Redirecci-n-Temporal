@@ -1,8 +1,4 @@
-import {
-  MaintenanceContext,
-  MaintenancePhaseId,
-  RedirectUrlOptions,
-} from '../types/maintenance';
+import { MaintenanceContext, MaintenancePhaseId } from '../types/maintenance';
 
 const VALID_PHASES: readonly MaintenancePhaseId[] = [
   'prepare',
@@ -264,41 +260,4 @@ export function formatCountdown(
     seconds: String(s).padStart(2, '0'),
     expired: false,
   };
-}
-
-export function buildRedirectDestinationUrl(
-  baseUrl: string,
-  options: RedirectUrlOptions
-): string {
-  const cleanBase = baseUrl.trim() || 'https://tu-usuario.github.io/mantenimiento-302/';
-  let url: URL;
-  try {
-    url = new URL(cleanBase);
-  } catch {
-    url = new URL('https://tu-usuario.github.io/mantenimiento-302/');
-  }
-
-  // Clear existing redirect parameters before applying new ones
-  ['site', 'from', 'origin', 'domain', 'return', 'back', 'url', 'phase', 'eta', 'until', 'reason', 'msg', 'contact'].forEach(
-    (key) => url.searchParams.delete(key)
-  );
-
-  const site = sanitizeText(options.site, 80);
-  const returnUrl = sanitizeHttpUrl(options.returnUrl);
-  const eta = sanitizeText(options.eta, 40);
-  const reason = sanitizeText(options.reason, 240);
-  const contact = sanitizeText(options.contact, 120);
-
-  if (site) url.searchParams.set('site', site);
-  if (returnUrl) url.searchParams.set('return', returnUrl);
-  if (options.phase && options.phase !== 'deploy') {
-    url.searchParams.set('phase', options.phase);
-  } else if (options.phase === 'deploy' && site) {
-    url.searchParams.set('phase', 'deploy');
-  }
-  if (eta) url.searchParams.set('eta', eta);
-  if (reason && reason !== DEFAULT_REASON) url.searchParams.set('reason', reason);
-  if (contact) url.searchParams.set('contact', contact);
-
-  return url.toString();
 }

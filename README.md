@@ -1,30 +1,28 @@
-# Redirección 302 · Centro de Mantenimiento
+# Redirección 302 · Mantenimiento
 
-Página estática unificada para recibir tráfico redirigido mediante **HTTP 302 (Redirección Temporal)** desde múltiples sitios web mientras ejecutas pruebas, despliegues o actualizaciones.
+Página estática directa para usar como destino de **redirección temporal HTTP 302** en múltiples dominios mientras realizas pruebas o actualizaciones.
 
-## Uso en múltiples sitios mediante parámetros URL
+## Uso con múltiples dominios (parámetros opcionales)
 
-Apunta tus reglas `302` a la URL donde publiques este proyecto en GitHub Pages y personaliza cada sitio pasando parámetros opcionales:
+Apunta tu regla `302` hacia la URL publicada en GitHub Pages. Sin parámetros muestra un aviso unificado general; si agregas parámetros por dominio, personaliza automáticamente el sitio, retorno y ventana estimada:
 
 - `?site=mi-tienda.com` — Nombre o dominio del sitio en mantenimiento.
-- `?return=https://mi-tienda.com` — Enlace seguro (`http://` o `https://`) para el botón **Reintentar / Volver al sitio**.
+- `?return=https://mi-tienda.com` — URL segura (`http://` o `https://`) para el botón de reintento.
 - `?phase=deploy` — Etapa activa (`prepare`, `deploy`, `verify`, `restore`).
-- `?eta=30m` — Ventana estimada (`25m`, `1h30m` o fecha ISO `2026-12-03T02:00:00Z`).
-- `?reason=...` — Motivo directo mostrado al visitante.
-- `?contact=soporte@mi-tienda.com` — Correo o URL de contacto opcional.
+- `?eta=30m` — Tiempo estimado (`25m`, `1h30m` o fecha ISO).
+- `?reason=...` — Mensaje personalizado para el visitante.
+- `?contact=soporte@mi-tienda.com` — Correo o enlace de contacto opcional.
 
-También puedes abrir **Configurar en mis sitios** dentro de la misma página para generar la URL completa y copiar reglas listas para **Nginx**, **Cloudflare**, **Apache**, **Vercel** o **Netlify**.
+Ejemplo en Nginx:
+
+```nginx
+location / {
+    return 302 https://tu-usuario.github.io/Redirecci-n-Temporal/?site=mi-tienda.com&return=https://mi-tienda.com&eta=30m;
+}
+```
 
 ## Despliegue en GitHub Pages
 
-1. Sube este repositorio a GitHub en la rama `main`.
-2. En tu repositorio, ve a **Settings → Pages** y elige **Source: GitHub Actions**.
-3. El flujo `.github/workflows/deploy.yml` compilará `dist/` con `npm run build` y lo publicará automáticamente.
-
-## Estructura modular
-
-- `src/types/maintenance.ts`: Contratos TypeScript para contexto y configuraciones 302.
-- `src/utils/redirectContext.ts`: Lectura y sanitización segura de parámetros URL, cálculo de ETA y constructor de URLs.
-- `src/utils/serverSnippets.ts`: Generador de configuraciones HTTP 302 para múltiples plataformas.
-- `src/data/maintenanceDefaults.ts`: Textos base en español, etapas de mantenimiento y perfiles de prueba.
-- `src/components/`: Componentes desacoplados (`TopBar`, `MangaHeroPanel`, `MaintenanceBreakdown`, `RedirectConfigDrawer`, `Footer`).
+1. Sube el proyecto a la rama `main`.
+2. En **Settings → Pages**, selecciona **Source: GitHub Actions**.
+3. El flujo `.github/workflows/deploy.yml` instala dependencias (con o sin `package-lock.json`), compila `dist/` con `npm run build` y publica automáticamente.
